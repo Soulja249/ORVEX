@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#09090d">
+<meta name="description" content="ORVEX — Discover, Download, Enjoy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090d'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%239b83ff' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ORVEX V4 — App Store</title>
+<style>
+:root{--bg:#09090d;--panel:#14141b;--line:#292934;--muted:#b0b0be;--white:#f7f7fb;--purple:#9b83ff;color-scheme:dark}
+*{box-sizing:border-box}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Alexandria,system-ui,"Segoe UI",Tahoma,sans-serif;font-size:15px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;gap:12px;padding:12px 5%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#09090def;backdrop-filter:blur(14px);z-index:5}
+.brand{font-weight:700;font-size:21px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.orbit{font-size:26px;color:var(--purple)}
+.search{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);border-radius:30px}
+.search:focus-within{border-color:var(--purple)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0}
+.pill{background:transparent;border:1px solid var(--line);border-radius:30px;padding:8px 16px;cursor:pointer;font-size:13px;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:16px 5% 4px;scrollbar-width:none}
+.chip{flex:none}
+.chip[aria-pressed=true]{background:var(--white);color:#111;border-color:var(--white)}
+.view{padding:10px 5% 70px;max-width:1200px;margin:0 auto}
+h2{font-size:21px;margin:30px 0 14px}
+.row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px}
+.row .app-card{flex:0 0 150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.app-card{display:block;padding:14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.app-card:hover{border-color:#4a4468}
+.ico{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#28243e,#111);font-size:27px;object-fit:cover;flex:none}
+.app-card .ico{margin-bottom:10px}
+.app-card h3{font-size:14px;margin:0 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.back{display:inline-block;margin:18px 0;color:var(--muted)}
+.head{display:flex;gap:18px;align-items:center}
+.head .ico{width:96px;height:96px;font-size:40px;border-radius:22px}
+.head h1{font-size:26px;margin:0 0 4px}
+.stats{display:flex;margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{flex:1;text-align:center;padding:12px 6px;border-inline-end:1px solid var(--line);min-width:0}
+.stats div:last-child{border:0}
+.stats b{display:block;font-size:16px}
+.install{display:block;width:100%;max-width:340px;text-align:center;padding:13px;border-radius:30px;background:var(--purple);color:#0d0b18;font-weight:700;border:0;cursor:pointer}
+button.install:disabled{background:#242331;color:var(--muted);cursor:not-allowed}
+.note{font-size:13px;color:var(--muted);margin:10px 0;max-width:520px;line-height:1.8}
+.shots{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.shots img{flex:none;height:300px;aspect-ratio:9/16;border-radius:14px;border:1px solid var(--line);object-fit:cover;background:var(--panel)}
+.text{line-height:2;color:#d6d6e0;max-width:720px;white-space:pre-line}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;max-width:720px}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+code{direction:ltr;display:inline-block;font-size:12px}
+.stars button{background:none;border:0;font-size:26px;color:var(--purple);cursor:pointer;padding:2px}
+.adm{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:820px}
+.adm.one{grid-template-columns:1fr;max-width:420px}
+.adm label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.adm .full{grid-column:1/-1}
+.adm input,.adm select,.adm textarea{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--white)}
+.adm textarea{min-height:80px}
+.btn{background:var(--white);color:#111;border:0;border-radius:30px;padding:11px 22px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+.list{list-style:none;padding:0;max-width:820px}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--muted)}
+.badge.approved{color:#8be0a4;border-color:#2f6b45}.badge.pending{color:#f0d27a;border-color:#6b5a2a}.badge.rejected{color:#f09a9a;border-color:#6b2f2f}
+select.pill{background:var(--panel)}
+footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:700px){.search{margin:0}.brand span.n{display:none}.adm{grid-template-columns:1fr}.head .ico{width:72px;height:72px}.head h1{font-size:21px}.stats b{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="orbit" aria-hidden="true">◉</span><span class="n">ORVEX</span></a>
+  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" autocomplete="off"></label>
+  <a id="acctBtn" class="pill" href="#account"></a>
+  <button id="lang" class="pill" type="button">EN</button>
+</header>
+
+<main>
+  <div class="chips" id="filters" role="group"></div>
+
+  <section class="view" id="vHome">
+    <div id="recentBox"><h2 id="hRecent"></h2><div class="row" id="recent"></div></div>
+    <h2 id="hAll"></h2>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+
+  <section class="view" id="vApp" hidden></section>
+
+  <section class="view" id="vAcct" hidden>
+    <p class="note" id="nocfg" hidden data-i18n="nocfg"></p>
+
+    <div id="authBox" hidden>
+      <h2 id="authT"></h2>
+      <form class="adm one" id="authForm">
+        <label id="lName"><span data-i18n="name"></span><input id="uName" autocomplete="nickname"></label>
+        <label><span data-i18n="email"></span><input id="uMail" type="email" required autocomplete="email" dir="ltr"></label>
+        <label><span data-i18n="pass"></span><input id="uPass" type="password" required minlength="6" dir="ltr"></label>
+        <button class="btn" id="authGo" type="submit"></button>
+        <button class="pill" id="authSwitch" type="button"></button>
+        <button class="pill" id="forgot" type="button" data-i18n="forgot"></button>
+        <p class="note" id="authMsg" role="status"></p>
+      </form>
+    </div>
+
+    <div id="userBox" hidden>
+      <h2 id="uHello"></h2>
+      <p class="sub" id="uMeta"></p>
+      <p class="note" id="devNote" hidden data-i18n="devNote"></p>
+      <form class="adm one" id="devReqForm" hidden>
+        <h2 data-i18n="devRequestTitle"></h2>
+        <label><span data-i18n="portfolio"></span><input id="devPortfolio" type="url" dir="ltr" placeholder="https://"></label>
+        <label><span data-i18n="devMessage"></span><textarea id="devMessage"></textarea></label>
+        <button class="btn" type="submit" id="devReqBtn" data-i18n="devRequest"></button>
+        <p class="note" id="devReqMsg" role="status"></p>
+      </form>
+      <button class="pill" id="outBtn" type="button" data-i18n="signout"></button>
+    </div>
+
+    <div id="pubBox" hidden>
+      <h2 data-i18n="publishT"></h2>
+      <form class="adm" id="pForm">
+        <label>اسم التطبيق / Name<input id="aName" required></label>
+        <label>اسم الحزمة / Package<input id="aPkg" dir="ltr" placeholder="com.orvex.app" required></label>
+        <label>الفئة / Category<select id="aCat"></select></label>
+        <label>الإصدار / Version<input id="aVer" dir="ltr" placeholder="1.0.0"></label>
+        <label>وصف قصير (عربي)<input id="aDescAr"></label>
+        <label>Short description (EN)<input id="aDescEn" dir="ltr"></label>
+        <label>عن التطبيق (عربي)<textarea id="aAboutAr"></textarea></label>
+        <label>About (EN)<textarea id="aAboutEn" dir="ltr"></textarea></label>
+        <label class="full">الجديد في الإصدار / What's new<input id="aNew"></label>
+        <label>ملف APK<input id="aApk" type="file" accept=".apk,application/vnd.android.package-archive"></label>
+        <label>الأيقونة / Icon<input id="aIcon" type="file" accept="image/*"></label>
+        <label class="full">لقطات الشاشة / Screenshots (max 6)<input id="aShots" type="file" accept="image/*" multiple></label>
+        <div class="full"><button class="btn" id="aSave" type="submit" data-i18n="submit"></button></div>
+        <p class="full note" id="pMsg" role="status"></p>
+      </form>
+      <h2 data-i18n="mine"></h2>
+      <ul class="list" id="myList"></ul>
+    </div>
+
+    <div id="revBox" hidden>
+      <h2 data-i18n="review"></h2>
+      <ul class="list" id="revList"></ul>
+      <h2 data-i18n="developerRequests"></h2>
+      <ul class="list" id="devReqList"></ul>
+      <h2 data-i18n="usersT"></h2>
+      <ul class="list" id="usrList"></ul>
+    </div>
+  </section>
+</main>
+<footer>© 2026 ORVEX · Discover · Download · Enjoy</footer>
+
+<!-- Offline/demo data, used only when Supabase is not configured -->
+<script type="application/json" id="seed">[
+{"id":"nuvio","name":"NUVIO","pkg":"com.orvex.nuvio","cat":"tools","dev":"ORVEX","ver":"1.0.0","icon":"◆","desc":{"ar":"أدوات وتجربة رقمية","en":"Tools and a digital experience"},"about":{"ar":"","en":""},"url":"","sha256":"","size":0,"updated":"2026-11-28","shots":[]},
+{"id":"brengya","name":"Brengya","pkg":"com.orvex.brengya","cat":"education","dev":"ORVEX","ver":"","icon":"文","desc":{"ar":"تعلّم الإنجليزية","en":"Learn English"},"about":{"ar":"","en":""},"url":"","sha256":"","size":0,"updated":"2026-11-27","shots":[]},
+{"id":"lark","name":"Lark Player","pkg":"com.orvex.lark","cat":"media","dev":"ORVEX","ver":"","icon":"▶","desc":{"ar":"مشغل وسائط","en":"Media player"},"about":{"ar":"","en":""},"url":"","sha256":"","size":0,"updated":"2026-11-26","shots":[]},
+{"id":"agri","name":"Agri Plus","pkg":"com.orvex.agri","cat":"agriculture","dev":"ORVEX","ver":"","icon":"✳","desc":{"ar":"عالم الزراعة","en":"The world of agriculture"},"about":{"ar":"","en":""},"url":"","sha256":"","size":0,"updated":"2026-11-25","shots":[]}
+]</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+/* ====== 1) PUT YOUR SUPABASE VALUES HERE (Project Settings > API) ======
+   Use the "anon / public" key ONLY. Never put the service_role key in this file. */
+const SUPABASE_URL="https://xfbpmoskjtkjlvtuokqt.supabase.co";      // e.g. "https://abcdxyz.supabase.co"
+const SUPABASE_ANON_KEY="sb_publishable_jOhAR1UnWHIIHQucAVPcDw_ADwOqER9";
+/* ================================================================== */
+
+const sb=(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const CATS=["tools","education","media","agriculture"];
+const T={
+ ar:{all:"الكل",tools:"أدوات",education:"تعليم",media:"وسائط",agriculture:"زراعة",ph:"ابحث في ORVEX",recent:"أحدث التحديثات",allApps:"كل التطبيقات",
+  empty:"لا توجد تطبيقات مطابقة. جرّب كلمة أخرى أو اختر «الكل».",back:"← رجوع",install:"تثبيت",soon:"قريباً",
+  unk:"عند التثبيت قد يطلب أندرويد السماح بالتثبيت من هذا المتصفح، وقد يعرض تحذيرًا لأن التطبيق من خارج Google Play. قارن قيمة SHA-256 للتأكد من الملف.",
+  size:"الحجم",ver:"الإصدار",pkg:"الحزمة",upd:"آخر تحديث",dev:"المطوّر",about:"عن التطبيق",news:"الجديد",info:"معلومات",notfound:"التطبيق غير موجود.",
+  dl:"تحميل",rate:"قيّم التطبيق",loginRate:"سجّل الدخول لتقييم التطبيق.",
+  signin:"تسجيل الدخول",signup:"إنشاء حساب",signout:"تسجيل الخروج",email:"البريد الإلكتروني",pass:"كلمة المرور (6 أحرف على الأقل)",name:"الاسم",
+  forgot:"نسيت كلمة المرور؟",haveAcc:"لدي حساب بالفعل",noAcc:"إنشاء حساب جديد",hello:"أهلاً،",role_user:"مستخدم",role_developer:"مطوّر",role_admin:"أدمن",
+  confirm:"تم إنشاء الحساب. افتح بريدك واضغط رابط التأكيد ثم سجّل الدخول.",sent:"أرسلنا رابط إعادة التعيين لبريدك.",newpw:"اكتب كلمة المرور الجديدة",
+  nocfg:"لم يتم ربط قاعدة البيانات بعد. ضع SUPABASE_URL و SUPABASE_ANON_KEY في أعلى كود الملف لتفعيل الحسابات والنشر.",
+  devNote:"حسابك الآن مستخدم عادي: يمكنك تقييم التطبيقات. للنشر، اطلب من أدمن المتجر ترقية حسابك إلى مطوّر.",
+  publishT:"نشر تطبيق",submit:"حفظ وإرسال",mine:"تطبيقاتي",review:"مراجعة كل التطبيقات",usersT:"الحسابات",
+  st_pending:"قيد المراجعة",st_approved:"منشور",st_rejected:"مرفوض",approve:"قبول",reject:"رفض",edit:"تعديل",del:"حذف",
+  badpkg:"الاسم واسم الحزمة (مثل com.orvex.app) مطلوبان.",uploading:"جارٍ الرفع…",saved:"تم الحفظ.",langBtn:"EN",title:"ORVEX — متجر التطبيقات",
+  devRequestTitle:"طلب صلاحية مطوّر",portfolio:"رابط أعمالك أو موقعك (اختياري)",devMessage:"عرّفنا بخبرتك والتطبيقات التي تريد نشرها",devRequest:"إرسال طلب المطوّر",devSent:"تم إرسال طلبك للمراجعة.",devPending:"طلبك قيد المراجعة.",developerRequests:"طلبات المطورين",noRequests:"لا توجد طلبات معلقة.",reviewed:"تم تحديث الطلب.",apkRequired:"يجب اختيار ملف APK صالح قبل إرسال التطبيق.",apkLimit:"حجم ملف APK يجب ألا يتجاوز 50 ميجابايت.",versionRequired:"أدخل رقم الإصدار."},
+ en:{all:"All",tools:"Tools",education:"Education",media:"Media",agriculture:"Agriculture",ph:"Search ORVEX",recent:"Recently updated",allApps:"All apps",
+  empty:"No matching apps. Try another word or choose “All”.",back:"← Back",install:"Install",soon:"Coming soon",
+  unk:"Android may ask you to allow installs from this browser and show a warning because the app is outside Google Play. Compare the SHA-256 value to verify the file.",
+  size:"Size",ver:"Version",pkg:"Package",upd:"Updated",dev:"Developer",about:"About this app",news:"What's new",info:"App info",notfound:"App not found.",
+  dl:"Downloads",rate:"Rate this app",loginRate:"Sign in to rate this app.",
+  signin:"Sign in",signup:"Create account",signout:"Sign out",email:"Email",pass:"Password (min. 6 characters)",name:"Name",
+  forgot:"Forgot password?",haveAcc:"I already have an account",noAcc:"Create a new account",hello:"Hello,",role_user:"User",role_developer:"Developer",role_admin:"Admin",
+  confirm:"Account created. Open your email, click the confirmation link, then sign in.",sent:"We sent a reset link to your email.",newpw:"Enter your new password",
+  nocfg:"The database is not connected yet. Put SUPABASE_URL and SUPABASE_ANON_KEY at the top of the file's script to enable accounts and publishing.",
+  devNote:"Your account is a regular user: you can rate apps. To publish, ask the store admin to upgrade you to developer.",
+  publishT:"Publish an app",submit:"Save & submit",mine:"My apps",review:"Review all apps",usersT:"Accounts",
+  st_pending:"Pending review",st_approved:"Published",st_rejected:"Rejected",approve:"Approve",reject:"Reject",edit:"Edit",del:"Delete",
+  badpkg:"Name and package (like com.orvex.app) are required.",uploading:"Uploading…",saved:"Saved.",langBtn:"عربي",title:"ORVEX — App Store",
+  devRequestTitle:"Request developer access",portfolio:"Portfolio or website URL (optional)",devMessage:"Tell us about your experience and the apps you plan to publish",devRequest:"Submit developer request",devSent:"Your request has been submitted for review.",devPending:"Your request is pending review.",developerRequests:"Developer requests",noRequests:"No pending requests.",reviewed:"Request updated.",apkRequired:"Choose a valid APK file before submitting.",apkLimit:"APK file must be 50 MB or smaller.",versionRequired:"Enter an app version."}
+};
+let lang="ar",cat="all",CAT=[],me=null,prof=null,authMode="in",mineRows=[];
+try{const s=localStorage.getItem("orvex-lang");lang=T[s]?s:(navigator.language||"").toLowerCase().startsWith("ar")?"ar":"en"}catch(e){}
+
+const $=id=>document.getElementById(id);
+const t=k=>T[lang][k]||k;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640\u0300-\u036f]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const mb=b=>b?(b/1048576).toFixed(b<1e7?1:0)+" MB":"—";
+const okImg=s=>/^(data:image\/|https:\/\/)/.test(s||"");
+const okUrl=s=>/^https:\/\//.test(s||"");
+const L=o=>(o&&(o[lang]||o.ar||o.en))||"";
+const pub=(b,p)=>p?sb.storage.from(b).getPublicUrl(p).data.publicUrl:"";
+const mapRow=r=>({id:r.slug,uid:r.id,name:r.name,pkg:r.pkg,cat:r.category,dev:(r.profiles&&r.profiles.display_name)||"—",ver:r.version||"",
+  icon:r.icon_url||"◉",desc:{ar:r.short_ar||"",en:r.short_en||""},about:{ar:r.about_ar||"",en:r.about_en||""},news:r.whats_new||"",
+  shots:r.screenshots||[],url:pub("apks",r.apk_path),sha256:r.sha256||"",size:r.size_bytes||0,updated:(r.updated_at||"").slice(0,10),downloads:r.downloads||0});
+
+async function loadCatalog(){
+  if(sb){
+    const{data,error}=await sb.from("apps").select("*,profiles(display_name)").eq("status","approved").order("updated_at",{ascending:false});
+    if(!error){CAT=data.map(mapRow);return}
+  }
+  CAT=JSON.parse($("seed").textContent);
+}
+async function loadProfile(){
+  prof=null;
+  if(sb&&me){const{data}=await sb.from("profiles").select("*").eq("id",me.id).single();prof=data}
+}
+
+/* ---------- Store views ---------- */
+function icon(a){
+  if(okImg(a.icon)){const i=el("img","ico");i.src=a.icon;i.alt="";return i}
+  const d=el("div","ico",a.icon||"◉");d.setAttribute("aria-hidden","true");return d;
+}
+function card(a){
+  const c=el("a","app-card");c.href="#app-"+a.id;
+  c.append(icon(a),el("h3",0,a.name),el("div","sub",t(a.cat)+" · "+mb(a.size)));return c;
+}
+function home(){
+  const q=norm($("search").value.trim());
+  const list=CAT.filter(a=>(cat==="all"||a.cat===cat)&&norm([a.name,a.pkg,a.desc.ar,a.desc.en,T.ar[a.cat],T.en[a.cat]].join(" ")).includes(q));
+  const filtering=q||cat!=="all";
+  $("recentBox").hidden=filtering||!list.length;
+  $("recent").replaceChildren(...[...list].sort((x,y)=>(y.updated||"").localeCompare(x.updated||"")).slice(0,8).map(card));
+  $("grid").replaceChildren(...list.map(card));
+  $("empty").hidden=list.length>0;$("empty").textContent=t("empty");$("hAll").hidden=!list.length;
+}
+function stat(parent,big,small){const d=el("div"),b=el("b",0,big);d.append(b);if(small)d.append(el("span","sub",small));parent.append(d);return b}
+
+async function detail(a){
+  const v=$("vApp");v.replaceChildren();
+  const back=el("a","back",t("back"));back.href="#";v.append(back);
+  if(!a){v.append(el("p","empty",t("notfound")));return}
+  const h=el("div","head"),box=el("div");
+  box.append(el("h1",0,a.name),el("div","sub",a.dev+" · "+t(a.cat)));h.append(icon(a),box);
+  const st=el("div","stats"),rb=stat(st,"—","★");
+  if(sb&&a.uid)stat(st,String(a.downloads),t("dl"));
+  stat(st,mb(a.size),t("size"));stat(st,a.ver?"v"+a.ver:"—",t("ver"));
+  let b;
+  if(okUrl(a.url)){
+    b=el("a","install",t("install"));b.href=a.url;b.rel="noopener noreferrer";b.setAttribute("download","");
+    b.addEventListener("click",()=>{if(sb&&a.uid&&me)sb.rpc("track_download",{p_app:a.uid}).then(()=>{},()=>{})});
+  }else{b=el("button","install",t("soon"));b.type="button";b.disabled=true}
+  v.append(h,st,b);
+  if(okUrl(a.url))v.append(el("p","note",t("unk")));
+  const shots=(a.shots||[]).filter(okImg);
+  if(shots.length){const s=el("div","shots");shots.forEach(u=>{const i=el("img");i.src=u;i.alt="";i.loading="lazy";s.append(i)});v.append(el("h2",0,""),s)}
+  if(L(a.about))v.append(el("h2",0,t("about")),el("p","text",L(a.about)));
+  if(a.news)v.append(el("h2",0,t("news")),el("p","text",a.news));
+  if(sb&&a.uid){const{data:versions}=await sb.from("app_versions").select("version,whats_new,created_at").eq("app_id",a.uid).eq("status","approved").order("created_at",{ascending:false}).limit(8);if(versions&&versions.length){v.append(el("h2",0,lang==="ar"?"سجل الإصدارات":"Version history"));versions.forEach(x=>v.append(el("p","note","v"+x.version+" · "+(x.whats_new||""))))}}
+  const rate=el("div","stars");v.append(el("h2",0,t("rate")),rate);
+  v.append(el("h2",0,t("info")));
+  const dl=el("dl");
+  [[t("ver"),a.ver||"—"],[t("pkg"),a.pkg],[t("size"),mb(a.size)],[t("upd"),a.updated||"—"],[t("dev"),a.dev],["SHA-256",a.sha256||"—"]].forEach(([k,x])=>{
+    const dd=el("dd");k==="SHA-256"?dd.append(el("code",0,x)):dd.textContent=x;dl.append(el("dt",0,k),dd)});
+  v.append(dl);document.title=a.name+" — ORVEX";
+  ratings(a,rb,rate);
+}
+async function ratings(a,cell,row){
+  if(!sb||!a.uid){row.parentNode&&(row.previousSibling.remove(),row.remove());return}
+  const{data}=await sb.from("ratings").select("stars,user_id").eq("app_id",a.uid),rs=data||[];
+  cell.textContent=rs.length?(rs.reduce((s,r)=>s+r.stars,0)/rs.length).toFixed(1)+" ("+rs.length+")":"—";
+  if(!me){const l=el("a","note",t("loginRate"));l.href="#account";row.append(l);return}
+  const my=rs.find(r=>r.user_id===me.id);
+  for(let i=1;i<=5;i++){
+    const b=el("button",0,my&&i<=my.stars?"★":"☆");b.type="button";b.setAttribute("aria-label",i+" / 5");
+    b.addEventListener("click",async()=>{const{error}=await sb.from("ratings").upsert({app_id:a.uid,user_id:me.id,stars:i});if(!error)detail(a)});
+    row.append(b);
+  }
+}
+
+/* ---------- Account ---------- */
+function setAuthMode(m){
+  authMode=m;const up=m==="up";
+  $("lName").hidden=!up;$("authT").textContent=t(up?"signup":"signin");$("authGo").textContent=t(up?"signup":"signin");
+  $("authSwitch").textContent=t(up?"haveAcc":"noAcc");$("uPass").autocomplete=up?"new-password":"current-password";$("forgot").hidden=up;
+}
+async function acct(){
+  $("nocfg").hidden=!!sb;$("authBox").hidden=!sb||!!me;$("userBox").hidden=!me;
+  const dev=!!prof&&(prof.role==="developer"||prof.role==="admin"),adm=!!prof&&prof.role==="admin";
+  $("pubBox").hidden=!dev;$("revBox").hidden=!adm;$("devNote").hidden=!(me&&!dev);
+  $("devReqForm").hidden=!me||dev;
+  if(me){$("uHello").textContent=t("hello")+" "+(prof?prof.display_name:"");$("uMeta").textContent=me.email+" · "+t("role_"+(prof?prof.role:"user"));
+    if(!dev){const{data:req}=await sb.from("developer_requests").select("status").eq("user_id",me.id).maybeSingle();$("devReqForm").hidden=!!req&&req.status!=="rejected"; if(req&&req.status==="pending")$("devReqMsg").textContent=t("devPending")}
+  } else setAuthMode(authMode);
+  if(dev)await mine();
+  if(adm)await review();
+}
+function acctBtn(){$("acctBtn").textContent=prof?prof.display_name:t("signin")}
+
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();const m=$("authMsg"),mail=$("uMail").value.trim(),pw=$("uPass").value;m.textContent="…";
+  const r=authMode==="up"
+    ?await sb.auth.signUp({email:mail,password:pw,options:{data:{display_name:$("uName").value.trim()}}})
+    :await sb.auth.signInWithPassword({email:mail,password:pw});
+  if(r.error){m.textContent=r.error.message;return}
+  if(authMode==="up"&&!r.data.session){m.textContent=t("confirm");return}
+  m.textContent="";$("authForm").reset();
+});
+$("authSwitch").addEventListener("click",()=>setAuthMode(authMode==="in"?"up":"in"));
+$("forgot").addEventListener("click",async()=>{
+  const mail=$("uMail").value.trim();if(!mail){$("uMail").focus();return}
+  const{error}=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.href.split("#")[0]});
+  $("authMsg").textContent=error?error.message:t("sent");
+});
+$("outBtn").addEventListener("click",()=>sb.auth.signOut());
+$("devReqForm").addEventListener("submit",async e=>{
+  e.preventDefault();const msg=$("devReqMsg");msg.textContent="…";
+  const{error}=await sb.from("developer_requests").upsert({user_id:me.id,portfolio:$("devPortfolio").value.trim()||null,message:$("devMessage").value.trim()||null,status:"pending"},{onConflict:"user_id"});
+  if(error){msg.textContent=error.message;return}msg.textContent=t("devSent");$("devReqBtn").disabled=true;
+});
+
+/* ---------- Publishing (developer / admin) ---------- */
+async function sha256(file){
+  const h=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+  return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+function shrink(file,max){
+  return new Promise((res,rej)=>{
+    const u=URL.createObjectURL(file),i=new Image();
+    i.onload=()=>{const r=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement("canvas");
+      c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("image")),"image/jpeg",.85)};
+    i.onerror=()=>rej(new Error("Invalid image"));i.src=u;
+  });
+}
+async function up(bucket,path,blob,type){
+  const{error}=await sb.storage.from(bucket).upload(path,blob,{contentType:type,upsert:false});
+  if(error)throw error;return path;
+}
+$("aCat").replaceChildren(...CATS.map(k=>{const o=el("option",0,T.ar[k]+" / "+T.en[k]);o.value=k;return o}));
+
+$("pForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim(),say=m=>$("pMsg").textContent=m;
+  if(!v("aName")||!/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/i.test(v("aPkg"))){say(t("badpkg"));return}
+  if(!v("aVer")){say(t("versionRequired"));return}
+  const chosenApk=$("aApk").files[0];
+  if(!chosenApk&&!mineRows.some(r=>r.pkg===v("aPkg"))){say(t("apkRequired"));return}
+  if(chosenApk&&(!chosenApk.name.toLowerCase().endsWith(".apk")||chosenApk.size>52428800)){say(chosenApk.size>52428800?t("apkLimit"):t("apkRequired"));return}
+  $("aSave").disabled=true;
+  try{
+    const slug=v("aPkg").toLowerCase().replace(/[^a-z0-9]+/g,"-"),old=mineRows.find(r=>r.slug===slug),dir=me.id+"/";
+    const row={slug,name:v("aName"),pkg:v("aPkg"),category:$("aCat").value,version:v("aVer"),short_ar:v("aDescAr"),short_en:v("aDescEn"),
+      about_ar:v("aAboutAr"),about_en:v("aAboutEn"),whats_new:v("aNew"),developer_id:me.id,updated_at:new Date().toISOString(),
+      status:prof.role==="admin"?"approved":"pending",icon_url:old?old.icon_url:null,screenshots:old?old.screenshots:[],
+      apk_path:old?old.apk_path:null,size_bytes:old?old.size_bytes:0,sha256:old?old.sha256:null};
+    const f=$("aApk").files[0];
+    if(f){say("SHA-256…");row.sha256=await sha256(f);row.size_bytes=f.size;say(t("uploading"));
+      row.apk_path=await up("apks",dir+crypto.randomUUID()+".apk",f,"application/vnd.android.package-archive")}
+    const ic=$("aIcon").files[0];
+    if(ic)row.icon_url=pub("media",await up("media",dir+crypto.randomUUID()+".jpg",await shrink(ic,256),"image/jpeg"));
+    const ss=[...$("aShots").files].slice(0,6);
+    if(ss.length)row.screenshots=await Promise.all(ss.map(async s=>pub("media",await up("media",dir+crypto.randomUUID()+".jpg",await shrink(s,720),"image/jpeg"))));
+    let savedApp;
+    if(old){const{data,error}=await sb.from("apps").update(row).eq("id",old.id).select("id").single();if(error)throw error;savedApp=data}
+    else{const{data,error}=await sb.from("apps").insert(row).select("id").single();if(error)throw error;savedApp=data}
+    if(f){const{error:verErr}=await sb.from("app_versions").insert({app_id:savedApp.id,version:v("aVer"),apk_path:row.apk_path,size_bytes:row.size_bytes,sha256:row.sha256,whats_new:v("aNew"),status:prof.role==="admin"?"approved":"pending",created_by:me.id});if(verErr)throw verErr}
+    say(t("saved"));$("pForm").reset();await loadCatalog();await mine();
+  }catch(x){say((x&&x.message)||String(x))}
+  $("aSave").disabled=false;
+});
+async function mine(){
+  const{data}=await sb.from("apps").select("*").eq("developer_id",me.id).order("updated_at",{ascending:false});
+  mineRows=data||[];
+  $("myList").replaceChildren(...mineRows.map(r=>{
+    const li=el("li"),n=el("span",0,r.name+" · "+(r.version?"v"+r.version:"—")+" "),bd=el("span","badge "+r.status,t("st_"+r.status));n.append(bd);
+    const g=el("span"),ed=el("button","pill",t("edit")),dl=el("button","pill",t("del"));ed.type=dl.type="button";
+    ed.addEventListener("click",()=>{
+      const m={aName:r.name,aPkg:r.pkg,aVer:r.version,aDescAr:r.short_ar,aDescEn:r.short_en,aAboutAr:r.about_ar,aAboutEn:r.about_en,aNew:r.whats_new};
+      Object.keys(m).forEach(k=>$(k).value=m[k]||"");$("aCat").value=r.category;$("pForm").scrollIntoView()});
+    dl.addEventListener("click",async()=>{if(confirm(t("del")+" "+r.name+"?")){await sb.from("apps").delete().eq("id",r.id);await loadCatalog();mine();if(prof.role==="admin")review()}});
+    g.append(ed," ",dl);li.append(n,g);return li}));
+}
+
+/* ---------- Admin: review apps and manage roles ---------- */
+async function review(){
+  const{data}=await sb.from("apps").select("id,name,pkg,status,profiles(display_name)").order("created_at",{ascending:false});
+  const setSt=async(id,status)=>{const a=await sb.from("apps").update({status}).eq("id",id);if(a.error){alert(a.error.message);return}const v=await sb.from("app_versions").update({status}).eq("app_id",id).eq("status","pending");if(v.error){alert(v.error.message);return}await loadCatalog();review()};
+  $("revList").replaceChildren(...(data||[]).map(r=>{
+    const li=el("li"),n=el("span",0,r.name+" ("+r.pkg+") — "+((r.profiles&&r.profiles.display_name)||"—")+" "),g=el("span");
+    n.append(el("span","badge "+r.status,t("st_"+r.status)));
+    [["approve","approved"],["reject","rejected"]].forEach(([k,s])=>{const b=el("button","pill",t(k));b.type="button";b.addEventListener("click",()=>setSt(r.id,s));g.append(b," ")});
+    const d=el("button","pill",t("del"));d.type="button";d.addEventListener("click",async()=>{if(confirm(t("del")+" "+r.name+"?")){await sb.from("apps").delete().eq("id",r.id);await loadCatalog();review()}});
+    g.append(d);li.append(n,g);return li}));
+  const{data:reqs}=await sb.from("developer_requests").select("id,user_id,portfolio,message,status,profiles(display_name)").eq("status","pending").order("created_at");
+  $("devReqList").replaceChildren(...((reqs||[]).map(r=>{
+    const li=el("li"),info=el("span",0,(r.profiles&&r.profiles.display_name||"—")+" · "+(r.message||"")),g=el("span");
+    if(r.portfolio){const a=el("a","pill",lang==="ar"?"الأعمال":"Portfolio");a.href=r.portfolio;a.target="_blank";a.rel="noopener noreferrer";g.append(a," ")}
+    [["approve","approved"],["reject","rejected"]].forEach(([label,status])=>{const b=el("button","pill",t(label));b.type="button";b.addEventListener("click",async()=>{const{error}=await sb.from("developer_requests").update({status,reviewed_at:new Date().toISOString()}).eq("id",r.id);if(error){alert(error.message);return}if(status==="approved"){const x=await sb.rpc("admin_set_role",{p_user_id:r.user_id,p_role:"developer"});if(x.error){alert(x.error.message);return}}await review()});g.append(b," ")});li.append(info,g);return li
+  })));
+  if(!reqs||!reqs.length)$("devReqList").append(el("li",0,t("noRequests")));
+  const{data:us}=await sb.from("profiles").select("*").order("created_at");
+  $("usrList").replaceChildren(...(us||[]).map(u=>{const li=el("li",0,u.display_name+" · "+t("role_"+u.role));return li}));
+}
+
+/* ---------- Routing, language, boot ---------- */
+function route(){
+  const h=location.hash,ac=h==="#account",app=h.startsWith("#app-");
+  $("vHome").hidden=ac||app;$("vApp").hidden=!app;$("vAcct").hidden=!ac;$("filters").hidden=ac||app;
+  if(app)detail(CAT.find(a=>a.id===h.slice(5)));
+  else{document.title=t("title");ac?acct():home()}
+  window.scrollTo(0,0);
+}
+function buildChips(){
+  const f=$("filters");f.replaceChildren();
+  ["all",...CATS].forEach(k=>{const b=el("button","pill chip",t(k));b.type="button";b.setAttribute("aria-pressed",String(k===cat));
+    b.addEventListener("click",()=>{cat=k;buildChips();if(location.hash)location.hash="";else home()});f.append(b)});
+}
+function applyLang(){
+  const d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  $("lang").textContent=t("langBtn");$("search").placeholder=t("ph");$("search").setAttribute("aria-label",t("ph"));
+  $("hRecent").textContent=t("recent");$("hAll").textContent=t("allApps");
+  acctBtn();buildChips();route();
+}
+$("search").addEventListener("input",()=>{if(location.hash)location.hash="";else home()});
+$("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("orvex-lang",lang)}catch(e){}applyLang()});
+window.addEventListener("hashchange",route);
+
+if(sb){
+  sb.auth.onAuthStateChange((ev,s)=>{
+    // defer: awaiting Supabase calls directly inside this callback can deadlock
+    setTimeout(async()=>{
+      me=s?s.user:null;await loadProfile();await loadCatalog();acctBtn();
+      if(ev==="PASSWORD_RECOVERY"){const p=prompt(t("newpw"));if(p)await sb.auth.updateUser({password:p})}
+      route();
+    },0);
+  });
+}
+(async()=>{await loadCatalog();if(sb){const{data}=await sb.auth.getSession();me=data.session?data.session.user:null;await loadProfile()}applyLang();if(me)acctBtn();if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{})}})();
+</script>
+</body>
+</html>
