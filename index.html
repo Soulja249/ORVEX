@@ -88,7 +88,7 @@ select.pill{background:var(--panel)}
 .admin-actions select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px;max-width:145px}
 .admin-actions .pill{padding:7px 11px}
 .admin-hint{color:var(--muted);font-size:12px;line-height:1.8}
-@media(max-width:700px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat b{font-size:21px}} 
+@media(max-width:700px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat b{font-size:21px}}
 footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:700px){.search{margin:0}.brand span.n{display:none}.adm{grid-template-columns:1fr}.head .ico{width:72px;height:72px}.head h1{font-size:21px}.stats b{font-size:14px}}
 </style>
@@ -103,19 +103,15 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
 
 <main>
   <div class="chips" id="filters" role="group"></div>
-
   <section class="view" id="vHome">
     <div id="recentBox"><h2 id="hRecent"></h2><div class="row" id="recent"></div></div>
     <h2 id="hAll"></h2>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden></p>
   </section>
-
   <section class="view" id="vApp" hidden></section>
-
   <section class="view" id="vAcct" hidden>
     <p class="note" id="nocfg" hidden data-i18n="nocfg"></p>
-
     <div id="authBox" hidden>
       <h2 id="authT"></h2>
       <form class="adm one" id="authForm">
@@ -128,7 +124,6 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
         <p class="note" id="authMsg" role="status"></p>
       </form>
     </div>
-
     <div id="userBox" hidden>
       <h2 id="uHello"></h2>
       <p class="sub" id="uMeta"></p>
@@ -142,7 +137,6 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
       </form>
       <button class="pill" id="outBtn" type="button" data-i18n="signout"></button>
     </div>
-
     <div id="pubBox" hidden>
       <h2 data-i18n="publishT"></h2>
       <form class="adm" id="pForm">
@@ -164,12 +158,10 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
       <h2 data-i18n="mine"></h2>
       <ul class="list" id="myList"></ul>
     </div>
-
     <div id="revBox" class="admin-dashboard" hidden>
       <h2 data-i18n="adminTitle"></h2>
       <p class="admin-hint" data-i18n="adminIntro"></p>
       <div class="admin-stats" id="adminStats" aria-live="polite"></div>
-
       <section class="admin-section">
         <h2 data-i18n="review"></h2>
         <div class="admin-tools">
@@ -183,18 +175,15 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
         </div>
         <div id="revList" class="admin-list"></div>
       </section>
-
       <section class="admin-section">
         <h2 data-i18n="developerRequests"></h2>
         <div id="devReqList" class="admin-list"></div>
       </section>
-
       <section class="admin-section">
         <h2 data-i18n="usersT"></h2>
-        <div class="admin-tools"><input id="adminUserSearch" type="search" data-i18n-placeholder="adminSearchUsers" placeholder="ابحث عن مستخدم"></div>
+        <div class="admin-tools"><input id="adminUserSearch" type="search" data-i18n-placeholder="adminSearchUsers" placeholder="ابحث باسم المستخدم"></div>
         <div id="usrList" class="admin-list"></div>
       </section>
-
       <section class="admin-section">
         <h2 data-i18n="categoriesTitle"></h2>
         <p class="admin-hint" data-i18n="categoriesHint"></p>
@@ -205,7 +194,6 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
 </main>
 <footer>© 2026 ORVEX · Discover · Download · Enjoy</footer>
 
-<!-- Offline/demo data, used only when Supabase is not configured -->
 <script type="application/json" id="seed">[
 {"id":"nuvio","name":"NUVIO","pkg":"com.orvex.nuvio","cat":"tools","dev":"ORVEX","ver":"1.0.0","icon":"◆","desc":{"ar":"أدوات وتجربة رقمية","en":"Tools and a digital experience"},"about":{"ar":"","en":""},"url":"","sha256":"","size":0,"updated":"2026-11-28","shots":[]},
 {"id":"brengya","name":"Brengya","pkg":"com.orvex.brengya","cat":"education","dev":"ORVEX","ver":"","icon":"文","desc":{"ar":"تعلّم الإنجليزية","en":"Learn English"},"about":{"ar":"","en":""},"url":"","sha256":"","size":0,"updated":"2026-11-27","shots":[]},
@@ -216,12 +204,9 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 "use strict";
-/* ====== 1) PUT YOUR SUPABASE VALUES HERE (Project Settings > API) ======
-   Use the "anon / public" key ONLY. Never put the service_role key in this file. */
+/* Use the Supabase publishable/anon key only. Never put service_role here. */
 const SUPABASE_URL="https://xfbpmoskjtkjlvtuokqt.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_jOhAR1UnWHIIHQucAVPcDw_ADwOqER9";
-/* ================================================================== */
-
 const sb=(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const CATS=["tools","education","media","agriculture"];
 const T={
@@ -256,7 +241,6 @@ const T={
 };
 let lang="ar",cat="all",CAT=[],me=null,prof=null,authMode="in",mineRows=[];
 try{const s=localStorage.getItem("orvex-lang");lang=T[s]?s:(navigator.language||"").toLowerCase().startsWith("ar")?"ar":"en"}catch(e){}
-
 const $=id=>document.getElementById(id);
 const t=k=>T[lang][k]||k;
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
@@ -269,7 +253,6 @@ const pub=(b,p)=>p?sb.storage.from(b).getPublicUrl(p).data.publicUrl:"";
 const mapRow=r=>({id:r.slug,uid:r.id,name:r.name,pkg:r.pkg,cat:r.category,dev:(r.profiles&&r.profiles.display_name)||"—",ver:r.version||"",
   icon:r.icon_url||"◉",desc:{ar:r.short_ar||"",en:r.short_en||""},about:{ar:r.about_ar||"",en:r.about_en||""},news:r.whats_new||"",
   shots:r.screenshots||[],url:pub("apks",r.apk_path),sha256:r.sha256||"",size:r.size_bytes||0,updated:(r.updated_at||"").slice(0,10),downloads:r.downloads||0});
-
 async function loadCatalog(){
   if(sb){
     const{data,error}=await sb.from("apps").select("*,profiles(display_name)").eq("status","approved").order("updated_at",{ascending:false});
@@ -301,7 +284,6 @@ function home(){
   $("empty").hidden=list.length>0;$("empty").textContent=t("empty");$("hAll").hidden=!list.length;
 }
 function stat(parent,big,small){const d=el("div"),b=el("b",0,big);d.append(b);if(small)d.append(el("span","sub",small));parent.append(d);return b}
-
 async function detail(a){
   const v=$("vApp");v.replaceChildren();
   const back=el("a","back",t("back"));back.href="#";v.append(back);
@@ -355,49 +337,19 @@ async function acct(){
   const dev=!!prof&&(prof.role==="developer"||prof.role==="admin"),adm=!!prof&&prof.role==="admin";
   $("pubBox").hidden=!dev;$("revBox").hidden=!adm;$("devNote").hidden=!(me&&!dev);
   $("devReqForm").hidden=!me||dev;
-  if(me){$("uHello").textContent=t("hello")+" "+(prof?prof.display_name:"");$("uMeta").textContent=me.email+" · "+t("role_"+(prof?prof.role:"user"));
-    if(!dev){const{data:req}=await sb.from("developer_requests").select("status").eq("user_id",me.id).maybeSingle();$("devReqForm").hidden=!!req&&req.status!=="rejected"; if(req&&req.status==="pending")$("devReqMsg").textContent=t("devPending")}
-  } else setAuthMode(authMode);
+  if(me){
+    $("uHello").textContent=t("hello")+" "+(prof?prof.display_name:"");
+    $("uMeta").textContent=me.email+" · "+t("role_"+(prof?prof.role:"user"));
+    if(!dev){
+      const{data:req}=await sb.from("developer_requests").select("status").eq("user_id",me.id).maybeSingle();
+      $("devReqForm").hidden=!!req&&req.status!=="rejected";
+      if(req&&req.status==="pending")$("devReqMsg").textContent=t("devPending");
+    }
+  } else {
+    setAuthMode(authMode);
+  }
   if(dev)await mine();
   if(adm)await review();
-    if(appsRes.error || reqRes.error || usersRes.error){
-    alert("حدث خطأ أثناء تحميل بيانات الإدارة");
-    return;
-  }
-
-  const apps = appsRes.data || [];
-  const requests = reqRes.data || [];
-  const users = usersRes.data || [];
-
-  document.getElementById("adminContent").innerHTML = `
-    <h2>مراجعة التطبيقات (${apps.length})</h2>
-    ${apps.map(a => `
-      <div class="admin-card">
-        <b>${a.name}</b>
-        <p>${a.pkg} — ${a.status}</p>
-        <p>التنزيلات: ${a.downloads}</p>
-        <button onclick="approveApp('${a.id}')">قبول</button>
-        <button onclick="rejectApp('${a.id}')">رفض</button>
-      </div>
-    `).join("")}
-
-    <h2>طلبات المطورين (${requests.length})</h2>
-    ${requests.map(r => `
-      <div class="admin-card">
-        <b>${r.profiles?.display_name || "مستخدم"}</b>
-        <p>${r.message || ""}</p>
-        <button onclick="approveDeveloper('${r.user_id}')">قبول</button>
-      </div>
-    `).join("")}
-
-    <h2>المستخدمون (${users.length})</h2>
-    ${users.map(u => `
-      <div class="admin-card">
-        ${u.display_name || "بدون اسم"} — ${u.role}
-      </div>
-    `).join("")}
-  `;
-}
 }
 function acctBtn(){$("acctBtn").textContent=prof?prof.display_name:t("signin")}
 
@@ -442,7 +394,6 @@ async function up(bucket,path,blob,type){
   if(error)throw error;return path;
 }
 $("aCat").replaceChildren(...CATS.map(k=>{const o=el("option",0,T.ar[k]+" / "+T.en[k]);o.value=k;return o}));
-
 $("pForm").addEventListener("submit",async e=>{
   e.preventDefault();
   const v=id=>$(id).value.trim(),say=m=>$("pMsg").textContent=m;
@@ -603,10 +554,8 @@ function applyLang(){
 $("search").addEventListener("input",()=>{if(location.hash)location.hash="";else home()});
 $("lang").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("orvex-lang",lang)}catch(e){}applyLang()});
 window.addEventListener("hashchange",route);
-
 if(sb){
   sb.auth.onAuthStateChange((ev,s)=>{
-    // defer: awaiting Supabase calls directly inside this callback can deadlock
     setTimeout(async()=>{
       me=s?s.user:null;await loadProfile();await loadCatalog();acctBtn();
       if(ev==="PASSWORD_RECOVERY"){const p=prompt(t("newpw"));if(p)await sb.auth.updateUser({password:p})}
