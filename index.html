@@ -360,6 +360,44 @@ async function acct(){
   } else setAuthMode(authMode);
   if(dev)await mine();
   if(adm)await review();
+    if(appsRes.error || reqRes.error || usersRes.error){
+    alert("حدث خطأ أثناء تحميل بيانات الإدارة");
+    return;
+  }
+
+  const apps = appsRes.data || [];
+  const requests = reqRes.data || [];
+  const users = usersRes.data || [];
+
+  document.getElementById("adminContent").innerHTML = `
+    <h2>مراجعة التطبيقات (${apps.length})</h2>
+    ${apps.map(a => `
+      <div class="admin-card">
+        <b>${a.name}</b>
+        <p>${a.pkg} — ${a.status}</p>
+        <p>التنزيلات: ${a.downloads}</p>
+        <button onclick="approveApp('${a.id}')">قبول</button>
+        <button onclick="rejectApp('${a.id}')">رفض</button>
+      </div>
+    `).join("")}
+
+    <h2>طلبات المطورين (${requests.length})</h2>
+    ${requests.map(r => `
+      <div class="admin-card">
+        <b>${r.profiles?.display_name || "مستخدم"}</b>
+        <p>${r.message || ""}</p>
+        <button onclick="approveDeveloper('${r.user_id}')">قبول</button>
+      </div>
+    `).join("")}
+
+    <h2>المستخدمون (${users.length})</h2>
+    ${users.map(u => `
+      <div class="admin-card">
+        ${u.display_name || "بدون اسم"} — ${u.role}
+      </div>
+    `).join("")}
+  `;
+}
 }
 function acctBtn(){$("acctBtn").textContent=prof?prof.display_name:t("signin")}
 
