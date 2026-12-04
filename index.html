@@ -74,6 +74,21 @@ code{direction:ltr;display:inline-block;font-size:12px}
 .badge{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--muted)}
 .badge.approved{color:#8be0a4;border-color:#2f6b45}.badge.pending{color:#f0d27a;border-color:#6b5a2a}.badge.rejected{color:#f09a9a;border-color:#6b2f2f}
 select.pill{background:var(--panel)}
+.admin-dashboard{max-width:1000px}
+.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 28px}
+.admin-stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.admin-stat b{display:block;font-size:25px;color:var(--purple);margin-bottom:4px}
+.admin-tools{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.admin-tools input,.admin-tools select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0;flex:1}
+.admin-section{margin-top:22px;padding:16px 0 8px;border-top:1px solid var(--line)}
+.admin-item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0}
+.admin-item-main{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.admin-item small{display:block;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.admin-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.admin-actions select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px;max-width:145px}
+.admin-actions .pill{padding:7px 11px}
+.admin-hint{color:var(--muted);font-size:12px;line-height:1.8}
+@media(max-width:700px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat b{font-size:21px}} 
 footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:700px){.search{margin:0}.brand span.n{display:none}.adm{grid-template-columns:1fr}.head .ico{width:72px;height:72px}.head h1{font-size:21px}.stats b{font-size:14px}}
 </style>
@@ -150,13 +165,41 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
       <ul class="list" id="myList"></ul>
     </div>
 
-    <div id="revBox" hidden>
-      <h2 data-i18n="review"></h2>
-      <ul class="list" id="revList"></ul>
-      <h2 data-i18n="developerRequests"></h2>
-      <ul class="list" id="devReqList"></ul>
-      <h2 data-i18n="usersT"></h2>
-      <ul class="list" id="usrList"></ul>
+    <div id="revBox" class="admin-dashboard" hidden>
+      <h2 data-i18n="adminTitle"></h2>
+      <p class="admin-hint" data-i18n="adminIntro"></p>
+      <div class="admin-stats" id="adminStats" aria-live="polite"></div>
+
+      <section class="admin-section">
+        <h2 data-i18n="review"></h2>
+        <div class="admin-tools">
+          <input id="adminAppSearch" type="search" data-i18n-placeholder="adminSearchApps" placeholder="ابحث عن تطبيق أو حزمة">
+          <select id="adminAppFilter" aria-label="App status">
+            <option value="all" data-i18n="filterAll">كل الحالات</option>
+            <option value="pending" data-i18n="st_pending">قيد المراجعة</option>
+            <option value="approved" data-i18n="st_approved">منشور</option>
+            <option value="rejected" data-i18n="st_rejected">مرفوض</option>
+          </select>
+        </div>
+        <div id="revList" class="admin-list"></div>
+      </section>
+
+      <section class="admin-section">
+        <h2 data-i18n="developerRequests"></h2>
+        <div id="devReqList" class="admin-list"></div>
+      </section>
+
+      <section class="admin-section">
+        <h2 data-i18n="usersT"></h2>
+        <div class="admin-tools"><input id="adminUserSearch" type="search" data-i18n-placeholder="adminSearchUsers" placeholder="ابحث عن مستخدم"></div>
+        <div id="usrList" class="admin-list"></div>
+      </section>
+
+      <section class="admin-section">
+        <h2 data-i18n="categoriesTitle"></h2>
+        <p class="admin-hint" data-i18n="categoriesHint"></p>
+        <div id="adminCategories" class="admin-stats"></div>
+      </section>
     </div>
   </section>
 </main>
@@ -175,7 +218,7 @@ footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:
 "use strict";
 /* ====== 1) PUT YOUR SUPABASE VALUES HERE (Project Settings > API) ======
    Use the "anon / public" key ONLY. Never put the service_role key in this file. */
-const SUPABASE_URL="https://xfbpmoskjtkjlvtuokqt.supabase.co";      // e.g. "https://abcdxyz.supabase.co"
+const SUPABASE_URL="https://xfbpmoskjtkjlvtuokqt.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_jOhAR1UnWHIIHQucAVPcDw_ADwOqER9";
 /* ================================================================== */
 
@@ -195,7 +238,7 @@ const T={
   publishT:"نشر تطبيق",submit:"حفظ وإرسال",mine:"تطبيقاتي",review:"مراجعة كل التطبيقات",usersT:"الحسابات",
   st_pending:"قيد المراجعة",st_approved:"منشور",st_rejected:"مرفوض",approve:"قبول",reject:"رفض",edit:"تعديل",del:"حذف",
   badpkg:"الاسم واسم الحزمة (مثل com.orvex.app) مطلوبان.",uploading:"جارٍ الرفع…",saved:"تم الحفظ.",langBtn:"EN",title:"ORVEX — متجر التطبيقات",
-  devRequestTitle:"طلب صلاحية مطوّر",portfolio:"رابط أعمالك أو موقعك (اختياري)",devMessage:"عرّفنا بخبرتك والتطبيقات التي تريد نشرها",devRequest:"إرسال طلب المطوّر",devSent:"تم إرسال طلبك للمراجعة.",devPending:"طلبك قيد المراجعة.",developerRequests:"طلبات المطورين",noRequests:"لا توجد طلبات معلقة.",reviewed:"تم تحديث الطلب.",apkRequired:"يجب اختيار ملف APK صالح قبل إرسال التطبيق.",apkLimit:"حجم ملف APK يجب ألا يتجاوز 50 ميجابايت.",versionRequired:"أدخل رقم الإصدار."},
+  devRequestTitle:"طلب صلاحية مطوّر",portfolio:"رابط أعمالك أو موقعك (اختياري)",devMessage:"عرّفنا بخبرتك والتطبيقات التي تريد نشرها",devRequest:"إرسال طلب المطوّر",devSent:"تم إرسال طلبك للمراجعة.",devPending:"طلبك قيد المراجعة.",developerRequests:"طلبات المطورين",noRequests:"لا توجد طلبات معلقة.",reviewed:"تم تحديث الطلب.",adminTitle:"لوحة تحكم ORVEX",adminIntro:"إدارة التطبيقات والمستخدمين وطلبات المطورين من مكان واحد.",adminSearchApps:"ابحث عن تطبيق أو حزمة",adminSearchUsers:"ابحث باسم المستخدم",filterAll:"كل الحالات",totalApps:"إجمالي التطبيقات",pendingApps:"قيد المراجعة",totalUsers:"المستخدمون",totalDownloads:"التنزيلات",categoriesTitle:"التصنيفات",categoriesHint:"التصنيفات الحالية محددة في قاعدة البيانات؛ يمكننا إضافة إدارة ديناميكية لها في تحديث قاعدة البيانات لاحقاً.",noApps:"لا توجد تطبيقات في هذه القائمة.",noUsers:"لا توجد حسابات.",roleChange:"حفظ الصلاحية",roleSaved:"تم تحديث صلاحية المستخدم.",selfRoleLock:"لا يمكن تغيير صلاحية حساب الأدمن الحالي من هنا.",ratingsCount:"التقييمات",appsCount:"تطبيق",usersCount:"مستخدم",apkRequired:"يجب اختيار ملف APK صالح قبل إرسال التطبيق.",apkLimit:"حجم ملف APK يجب ألا يتجاوز 50 ميجابايت.",versionRequired:"أدخل رقم الإصدار."},
  en:{all:"All",tools:"Tools",education:"Education",media:"Media",agriculture:"Agriculture",ph:"Search ORVEX",recent:"Recently updated",allApps:"All apps",
   empty:"No matching apps. Try another word or choose “All”.",back:"← Back",install:"Install",soon:"Coming soon",
   unk:"Android may ask you to allow installs from this browser and show a warning because the app is outside Google Play. Compare the SHA-256 value to verify the file.",
@@ -209,7 +252,7 @@ const T={
   publishT:"Publish an app",submit:"Save & submit",mine:"My apps",review:"Review all apps",usersT:"Accounts",
   st_pending:"Pending review",st_approved:"Published",st_rejected:"Rejected",approve:"Approve",reject:"Reject",edit:"Edit",del:"Delete",
   badpkg:"Name and package (like com.orvex.app) are required.",uploading:"Uploading…",saved:"Saved.",langBtn:"عربي",title:"ORVEX — App Store",
-  devRequestTitle:"Request developer access",portfolio:"Portfolio or website URL (optional)",devMessage:"Tell us about your experience and the apps you plan to publish",devRequest:"Submit developer request",devSent:"Your request has been submitted for review.",devPending:"Your request is pending review.",developerRequests:"Developer requests",noRequests:"No pending requests.",reviewed:"Request updated.",apkRequired:"Choose a valid APK file before submitting.",apkLimit:"APK file must be 50 MB or smaller.",versionRequired:"Enter an app version."}
+  devRequestTitle:"Request developer access",portfolio:"Portfolio or website URL (optional)",devMessage:"Tell us about your experience and the apps you plan to publish",devRequest:"Submit developer request",devSent:"Your request has been submitted for review.",devPending:"Your request is pending review.",developerRequests:"Developer requests",noRequests:"No pending requests.",reviewed:"Request updated.",adminTitle:"ORVEX Admin Dashboard",adminIntro:"Manage apps, users and developer requests in one place.",adminSearchApps:"Search apps or package names",adminSearchUsers:"Search by display name",filterAll:"All statuses",totalApps:"Total apps",pendingApps:"Pending review",totalUsers:"Users",totalDownloads:"Downloads",categoriesTitle:"Categories",categoriesHint:"Current categories are fixed in the database. Dynamic category management can be added in a later database update.",noApps:"No apps in this list.",noUsers:"No accounts found.",roleChange:"Save role",roleSaved:"User role updated.",selfRoleLock:"You cannot change the current admin account role here.",ratingsCount:"Ratings",appsCount:"apps",usersCount:"users",apkRequired:"Choose a valid APK file before submitting.",apkLimit:"APK file must be 50 MB or smaller.",versionRequired:"Enter an app version."}
 };
 let lang="ar",cat="all",CAT=[],me=null,prof=null,authMode="in",mineRows=[];
 try{const s=localStorage.getItem("orvex-lang");lang=T[s]?s:(navigator.language||"").toLowerCase().startsWith("ar")?"ar":"en"}catch(e){}
@@ -405,25 +448,97 @@ async function mine(){
     g.append(ed," ",dl);li.append(n,g);return li}));
 }
 
-/* ---------- Admin: review apps and manage roles ---------- */
+/* ---------- Admin dashboard ---------- */
+let adminAppsCache=[],adminUsersCache=[];
+const roleOptions=["user","developer","admin"];
+function adminStat(label,value){const d=el("div","admin-stat"),b=el("b",0,String(value));d.append(b,el("span","sub",label));return d}
+function renderAdminApps(){
+  const q=norm($("adminAppSearch").value.trim()),filter=$("adminAppFilter").value;
+  const rows=adminAppsCache.filter(r=>(filter==="all"||r.status===filter)&&norm([r.name,r.pkg,(r.profiles&&r.profiles.display_name)||""].join(" ")).includes(q));
+  const host=$("revList");host.replaceChildren();
+  if(!rows.length){host.append(el("p","empty",t("noApps")));return}
+  rows.forEach(r=>{
+    const item=el("article","admin-item"),main=el("div","admin-item-main"),info=el("div"),actions=el("div","admin-actions");
+    info.append(el("strong",0,r.name),el("small",0,r.pkg+" · "+((r.profiles&&r.profiles.display_name)||"—")));
+    info.append(el("span","badge "+r.status,t("st_"+r.status)));
+    [["approve","approved"],["reject","rejected"]].forEach(([key,status])=>{
+      const b=el("button","pill",t(key));b.type="button";b.addEventListener("click",()=>setAppStatus(r.id,status));actions.append(b);
+    });
+    const del=el("button","pill",t("del"));del.type="button";del.addEventListener("click",async()=>{
+      if(!confirm(t("del")+" "+r.name+"?"))return;
+      const{error}=await sb.from("apps").delete().eq("id",r.id);if(error){alert(error.message);return}
+      await loadCatalog();await review();
+    });actions.append(del);main.append(info,actions);item.append(main);host.append(item);
+  });
+}
+async function setAppStatus(id,status){
+  const{error}=await sb.from("apps").update({status}).eq("id",id);
+  if(error){alert(error.message);return}
+  const v=await sb.from("app_versions").update({status}).eq("app_id",id).eq("status","pending");
+  if(v.error){alert(v.error.message);return}
+  await loadCatalog();await review();
+}
+function renderAdminUsers(){
+  const q=norm($("adminUserSearch").value.trim()),host=$("usrList");host.replaceChildren();
+  const rows=adminUsersCache.filter(u=>norm([u.display_name,u.role].join(" ")).includes(q));
+  if(!rows.length){host.append(el("p","empty",t("noUsers")));return}
+  rows.forEach(u=>{
+    const item=el("article","admin-item"),main=el("div","admin-item-main"),info=el("div"),actions=el("div","admin-actions");
+    info.append(el("strong",0,u.display_name||"—"),el("small",0,t("role_"+u.role)));
+    const select=el("select");select.setAttribute("aria-label",t("usersT"));
+    roleOptions.forEach(role=>{const o=el("option",0,t("role_"+role));o.value=role;o.selected=role===u.role;select.append(o)});
+    const save=el("button","pill",t("roleChange"));save.type="button";
+    if(u.id===me.id){select.disabled=true;save.disabled=true;save.title=t("selfRoleLock")}
+    save.addEventListener("click",async()=>{
+      if(select.value===u.role)return;
+      if(!confirm((lang==="ar"?"تأكيد تغيير صلاحية ":"Change role for ")+ (u.display_name||u.id)+"?"))return;
+      save.disabled=true;
+      const{error}=await sb.rpc("admin_set_role",{p_user_id:u.id,p_role:select.value});
+      if(error){alert(error.message);save.disabled=false;return}
+      alert(t("roleSaved"));await review();
+    });
+    actions.append(select,save);main.append(info,actions);item.append(main);host.append(item);
+  });
+}
 async function review(){
-  const{data}=await sb.from("apps").select("id,name,pkg,status,profiles(display_name)").order("created_at",{ascending:false});
-  const setSt=async(id,status)=>{const a=await sb.from("apps").update({status}).eq("id",id);if(a.error){alert(a.error.message);return}const v=await sb.from("app_versions").update({status}).eq("app_id",id).eq("status","pending");if(v.error){alert(v.error.message);return}await loadCatalog();review()};
-  $("revList").replaceChildren(...(data||[]).map(r=>{
-    const li=el("li"),n=el("span",0,r.name+" ("+r.pkg+") — "+((r.profiles&&r.profiles.display_name)||"—")+" "),g=el("span");
-    n.append(el("span","badge "+r.status,t("st_"+r.status)));
-    [["approve","approved"],["reject","rejected"]].forEach(([k,s])=>{const b=el("button","pill",t(k));b.type="button";b.addEventListener("click",()=>setSt(r.id,s));g.append(b," ")});
-    const d=el("button","pill",t("del"));d.type="button";d.addEventListener("click",async()=>{if(confirm(t("del")+" "+r.name+"?")){await sb.from("apps").delete().eq("id",r.id);await loadCatalog();review()}});
-    g.append(d);li.append(n,g);return li}));
-  const{data:reqs}=await sb.from("developer_requests").select("id,user_id,portfolio,message,status,profiles(display_name)").eq("status","pending").order("created_at");
-  $("devReqList").replaceChildren(...((reqs||[]).map(r=>{
-    const li=el("li"),info=el("span",0,(r.profiles&&r.profiles.display_name||"—")+" · "+(r.message||"")),g=el("span");
-    if(r.portfolio){const a=el("a","pill",lang==="ar"?"الأعمال":"Portfolio");a.href=r.portfolio;a.target="_blank";a.rel="noopener noreferrer";g.append(a," ")}
-    [["approve","approved"],["reject","rejected"]].forEach(([label,status])=>{const b=el("button","pill",t(label));b.type="button";b.addEventListener("click",async()=>{const{error}=await sb.from("developer_requests").update({status,reviewed_at:new Date().toISOString()}).eq("id",r.id);if(error){alert(error.message);return}if(status==="approved"){const x=await sb.rpc("admin_set_role",{p_user_id:r.user_id,p_role:"developer"});if(x.error){alert(x.error.message);return}}await review()});g.append(b," ")});li.append(info,g);return li
-  })));
-  if(!reqs||!reqs.length)$("devReqList").append(el("li",0,t("noRequests")));
-  const{data:us}=await sb.from("profiles").select("*").order("created_at");
-  $("usrList").replaceChildren(...(us||[]).map(u=>{const li=el("li",0,u.display_name+" · "+t("role_"+u.role));return li}));
+  const [appsRes,reqRes,usersRes]=await Promise.all([
+    sb.from("apps").select("id,name,pkg,status,downloads,profiles(display_name)").order("created_at",{ascending:false}),
+    sb.from("developer_requests").select("id,user_id,portfolio,message,status,profiles(display_name)").eq("status","pending").order("created_at"),
+    sb.from("profiles").select("id,display_name,role,created_at").order("created_at")
+  ]);
+  if(appsRes.error){$("revList").replaceChildren(el("p","note",appsRes.error.message));return}
+  adminAppsCache=appsRes.data||[];adminUsersCache=usersRes.data||[];
+  const apps=adminAppsCache,pending=apps.filter(a=>a.status==="pending").length;
+  const downloads=apps.reduce((n,a)=>n+Number(a.downloads||0),0);
+  $("adminStats").replaceChildren(
+    adminStat(t("totalApps"),apps.length),adminStat(t("pendingApps"),pending),
+    adminStat(t("totalUsers"),adminUsersCache.length),adminStat(t("totalDownloads"),downloads)
+  );
+  renderAdminApps();renderAdminUsers();
+  $("adminAppSearch").oninput=renderAdminApps;$("adminAppFilter").onchange=renderAdminApps;$("adminUserSearch").oninput=renderAdminUsers;
+  const reqs=reqRes.data||[];const reqHost=$("devReqList");reqHost.replaceChildren();
+  if(reqRes.error)reqHost.append(el("p","note",reqRes.error.message));
+  else if(!reqs.length)reqHost.append(el("p","empty",t("noRequests")));
+  reqs.forEach(r=>{
+    const item=el("article","admin-item"),main=el("div","admin-item-main"),info=el("div"),actions=el("div","admin-actions");
+    info.append(el("strong",0,(r.profiles&&r.profiles.display_name)||"—"),el("small",0,r.message||"—"));
+    if(r.portfolio){const a=el("a","pill",lang==="ar"?"الأعمال":"Portfolio");a.href=r.portfolio;a.target="_blank";a.rel="noopener noreferrer";actions.append(a)}
+    [["approve","approved"],["reject","rejected"]].forEach(([label,status])=>{
+      const b=el("button","pill",t(label));b.type="button";b.addEventListener("click",async()=>{
+        b.disabled=true;
+        const{error}=await sb.from("developer_requests").update({status,reviewed_at:new Date().toISOString()}).eq("id",r.id);
+        if(error){alert(error.message);b.disabled=false;return}
+        if(status==="approved"){
+          const x=await sb.rpc("admin_set_role",{p_user_id:r.user_id,p_role:"developer"});
+          if(x.error){alert(x.error.message);return}
+        }
+        await review();
+      });actions.append(b);
+    });
+    main.append(info,actions);item.append(main);reqHost.append(item);
+  });
+  const categoryHost=$("adminCategories");categoryHost.replaceChildren();
+  CATS.forEach(k=>categoryHost.append(adminStat(t(k),apps.filter(a=>a.category===k).length)));
 }
 
 /* ---------- Routing, language, boot ---------- */
@@ -442,6 +557,7 @@ function buildChips(){
 function applyLang(){
   const d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";
   document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(e=>e.placeholder=t(e.dataset.i18nPlaceholder));
   $("lang").textContent=t("langBtn");$("search").placeholder=t("ph");$("search").setAttribute("aria-label",t("ph"));
   $("hRecent").textContent=t("recent");$("hAll").textContent=t("allApps");
   acctBtn();buildChips();route();
