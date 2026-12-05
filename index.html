@@ -491,7 +491,9 @@ function renderAdminUsers(){
 }
 async function review(){
   const [appsRes,reqRes,usersRes]=await Promise.all([
-    sb.from("apps").select("id,name,pkg,status,downloads,profiles(display_name)").order("created_at",{ascending:false}),
+    
+sb.from("apps").select("id,slug,name,pkg,category,developer_id,version,short_ar,short_en,about_ar,about_en,whats_new,icon_url,screenshots,apk_path,size_bytes,sha256,status,downloads,created_at,profiles(display_name)").order("created_at",{ascending:false}),
+
     sb.from("developer_requests").select("id,user_id,portfolio,message,status,profiles(display_name)").eq("status","pending").order("created_at"),
     sb.from("profiles").select("id,display_name,role,created_at").order("created_at")
   ]);
