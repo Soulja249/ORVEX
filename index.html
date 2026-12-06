@@ -91,6 +91,201 @@ select.pill{background:var(--panel)}
 @media(max-width:700px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-stat b{font-size:21px}}
 footer{border-top:1px solid var(--line);padding:30px 5%;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:700px){.search{margin:0}.brand span.n{display:none}.adm{grid-template-columns:1fr}.head .ico{width:72px;height:72px}.head h1{font-size:21px}.stats b{font-size:14px}}
+  
+/* ===== ORVEX BRAND IDENTITY v1.0 ===== */
+:root{
+  --bg:#111116;
+  --panel:#1B1B22;
+  --line:#34313D;
+  --muted:#B5A4D2;
+  --white:#F2F0F5;
+  --purple:#7656A8;
+  --lavender:#B5A4D2;
+  color-scheme:dark;
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+}
+
+.topbar{
+  background:rgba(17,17,22,.94);
+  border-bottom-color:var(--line);
+}
+
+.brand{
+  color:var(--white);
+  letter-spacing:1px;
+}
+
+.orbit{
+  color:var(--lavender);
+}
+
+.search{
+  background:var(--panel);
+  border-color:var(--line);
+}
+
+.search:focus-within{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(118,86,168,.16);
+}
+
+.pill{
+  background:var(--panel);
+  border-color:var(--line);
+  color:var(--white);
+  transition:border-color .2s,background .2s;
+}
+
+.pill:hover{
+  border-color:var(--lavender);
+}
+
+.chip[aria-pressed=true]{
+  background:var(--purple);
+  color:#fff;
+  border-color:var(--purple);
+}
+
+.app-card{
+  background:var(--panel);
+  border-color:var(--line);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+
+.app-card:hover{
+  border-color:var(--lavender);
+  box-shadow:0 8px 24px rgba(0,0,0,.2);
+  transform:translateY(-2px);
+}
+
+.ico{
+  background:linear-gradient(145deg,#302943,#1B1B22);
+}
+
+.install{
+  background:var(--purple);
+  color:#fff;
+  transition:background .2s,transform .2s;
+}
+
+.install:hover:not(:disabled){
+  background:#896CB7;
+  transform:translateY(-1px);
+}
+
+button.install:disabled{
+  background:#302C38;
+  color:var(--muted);
+}
+
+.btn{
+  background:var(--purple);
+  color:#fff;
+  transition:background .2s;
+}
+
+.btn:hover:not(:disabled){
+  background:#896CB7;
+}
+
+.adm input,
+.adm select,
+.adm textarea,
+.admin-tools input,
+.admin-tools select{
+  background:var(--panel);
+  border-color:var(--line);
+  color:var(--white);
+}
+
+.adm input:focus,
+.adm select:focus,
+.adm textarea:focus,
+.admin-tools input:focus,
+.admin-tools select:focus{
+  outline:2px solid rgba(181,164,210,.35);
+  border-color:var(--lavender);
+}
+
+.admin-stat{
+  background:var(--panel);
+  border-color:var(--line);
+}
+
+.admin-stat b{
+  color:var(--lavender);
+}
+
+.admin-item{
+  background:var(--panel);
+  border-color:var(--line);
+}
+
+.admin-actions select{
+  background:var(--bg);
+  border-color:var(--line);
+}
+
+.badge{
+  border-color:var(--line);
+}
+
+.badge.approved{
+  color:#8BE0A4;
+  border-color:#2F6B45;
+}
+
+.badge.pending{
+  color:#F0D27A;
+  border-color:#6B5A2A;
+}
+
+.badge.rejected{
+  color:#F09A9A;
+  border-color:#6B2F2F;
+}
+
+.stars button{
+  color:var(--lavender);
+}
+
+.stats{
+  border-color:var(--line);
+}
+
+.stats div{
+  border-color:var(--line);
+}
+
+.shots img{
+  border-color:var(--line);
+  background:var(--panel);
+}
+
+footer{
+  background:var(--bg);
+  border-color:var(--line);
+  color:var(--muted);
+}
+
+::selection{
+  background:var(--purple);
+  color:#fff;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+}
+/* ===== END ORVEX BRAND IDENTITY ===== */
+
 </style>
 </head>
 <body>
