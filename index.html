@@ -515,7 +515,13 @@ function icon(a){
 }
 function card(a){
   const c=el("a","app-card");c.href="#app-"+a.id;
-  c.append(icon(a),el("h3",0,a.name),el("div","sub",t(a.cat)+" · "+mb(a.size)));return c;
+  c.append(
+    icon(a),
+    el("h3",0,a.name),
+    el("div","sub",t(a.cat)+" · "+mb(a.size)),
+    el("p","text",L(a.desc))
+  );
+  return c;
 }
 function home(){
   const q=norm($("search").value.trim());
