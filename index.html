@@ -286,6 +286,41 @@ footer{
 }
 /* ===== END ORVEX BRAND IDENTITY ===== */
 
+/* ORVEX Mobile Header */
+@media (max-width: 600px){
+  .topbar{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:10px;
+    padding:10px 4%;
+  }
+
+  .brand{
+    font-size:19px;
+    gap:6px;
+  }
+
+  .brand .orbit{
+    width:26px !important;
+    height:26px !important;
+  }
+
+  .search{
+    grid-column:1 / -1;
+    grid-row:2;
+    width:100%;
+    max-width:none;
+    margin:0;
+    box-sizing:border-box;
+  }
+
+  .pill{
+    padding:7px 11px;
+    font-size:12px;
+    max-width:110px;
+  }
+}
+
 </style>
 </head>
 <body>
