@@ -552,6 +552,7 @@ async function detail(a){
   const shots=(a.shots||[]).filter(okImg);
   if(shots.length){const s=el("div","shots");shots.forEach(u=>{const i=el("img");i.src=u;i.alt="";i.loading="lazy";s.append(i)});v.append(el("h2",0,""),s)}
   if(L(a.about))v.append(el("h2",0,t("about")),el("p","text",L(a.about)));
+  if(L(a.about))v.append(el("h2",0,t("about")),el("p","text",L(a.about)));
   if(a.news)v.append(el("h2",0,t("news")),el("p","text",a.news));
   if(sb&&a.uid){const{data:versions}=await sb.from("app_versions").select("version,whats_new,created_at").eq("app_id",a.uid).eq("status","approved").order("created_at",{ascending:false}).limit(8);if(versions&&versions.length){v.append(el("h2",0,lang==="ar"?"سجل الإصدارات":"Version history"));versions.forEach(x=>v.append(el("p","note","v"+x.version+" · "+(x.whats_new||""))))}}
   const rate=el("div","stars");v.append(el("h2",0,t("rate")),rate);
